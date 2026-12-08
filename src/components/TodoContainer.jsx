@@ -1,5 +1,4 @@
 import { Todo } from './Todo';
-// import './TodoContainer.css';
 
 export function TodoContainer({ todos, deleteTodo }) {
   return (
