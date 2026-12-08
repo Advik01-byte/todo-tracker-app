@@ -1,36 +1,56 @@
 import { useState, useRef } from 'react';
 import dayjs from 'dayjs';
+import advancedFormat from 'dayjs/plugin/advancedFormat';
+import './Input.css';
 
 export function Input({ todos, setTodos }) {
+  dayjs.extend(advancedFormat);
+
   const inputRef = useRef(null);
-  const today = dayjs().format('YYYY-MM-DD');
-  const maxInputVal = dayjs().add(2, 'y').format('YYYY-MM-DD');
-  const [date, setDate] = useState(today);
+  const [date, setDate] = useState(() => dayjs().format('dddd, Do MMMM YYYY'));
+
+  const handleAddTodo = () => {
+    if (inputRef.current.value.trim() === '') {
+      alert('Please enter a todo.');
+      return;
+    }
+
+    setTodos(
+      [...todos, {
+        todo: inputRef.current.value,
+        date,
+        id: crypto.randomUUID()
+      }]
+    );
+
+    inputRef.current.value = '';
+  };
 
   return (
-    <>
+    <div className="input-container">
       <input 
         ref={inputRef}
+        placeholder="Enter your todo..."
+        className="todo-input"
+        onKeyDown={e => {
+          if (e.key === 'Enter') {
+            handleAddTodo();
+          }
+        }}
       />
       <input
         type="date"
-        min={today}
-        max={maxInputVal}
+        min={dayjs().format('YYYY-MM-DD')}
+        max={dayjs().add(1, 'year').format('YYYY-MM-DD')}
         onChange={e => {
-          setDate(e.target.value);
+          setDate(dayjs(e.target.value, 'YYYY-MM-DD').format('dddd, Do MMMM YYYY'));
         }}
+        className="date-input"
       />
       <button
-        onClick={() => {
-          setTodos(
-            [...todos, {
-              todo: inputRef.current.value,
-              date,
-              id: crypto.randomUUID()
-            }]
-          );
-        }}
+        onClick={handleAddTodo}
+        className="add-todo-button"
       >Create Todo</button>
-    </>
+    </div>
   );
 }

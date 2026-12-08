@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { Input } from './components/Input';
 import { TodoContainer } from './components/TodoContainer';
-import './App.css';
 
 function App() {
   const [todos, setTodos] = useState([]);

@@ -1,0 +1,42 @@
+.todo {
+  display: flex;
+  flex-direction: column; /* Stacks text on top of the date */
+  gap: 0.25rem;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.delete-todo-button {
+  background-color: #f44336;
+  color: white;
+  padding: 10px 15px;
+  border: none;
+  cursor: pointer;
+}
+
+.todo-text {
+  font-size: 1rem;        /* 16px for comfortable reading */
+  font-weight: 500;       /* Medium weight so it stands out */
+  color: #1f2937;         /* Soft dark gray (easier on the eyes than pure black) */
+  line-height: 1.4;
+  word-break: break-word; /* Prevents long text from breaking your layout */
+  transition: color 0.2s ease, text-decoration 0.2s ease;
+}
+
+.todo-date {
+  font-size: 0.75rem;     /* 12px to keep it subordinate to the task */
+  font-weight: 400;
+  color: #6b7280;         /* Muted slate gray */
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;           /* Space if you add a calendar icon */
+}
+
+
+.todo:hover {
+  background-color: #f9f9f9;
+}
+
+.delete-todo-button:hover {
+  background-color: #da190b;
+}
