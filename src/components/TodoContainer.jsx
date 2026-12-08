@@ -1,6 +1,6 @@
 import { Todo } from './Todo';
 
-export function TodoContainer({ todos, setTodos, deleteTodo }) {
+export function TodoContainer({ todos, deleteTodo }) {
   return (
     <>
       {todos.map((todoItem, index) => {
