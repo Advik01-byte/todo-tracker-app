@@ -15,6 +15,7 @@ export function Input({ todos, setTodos }) {
       return;
     } else if (todos.some(todo => todo.todo === inputRef.current.value.trim())) {
       alert('This todo already exists.');
+      inputRef.current.value = '';
       return;
     }
 
@@ -22,6 +23,7 @@ export function Input({ todos, setTodos }) {
       [...todos, {
         todo: inputRef.current.value,
         date,
+        isCompleted: false,
         id: crypto.randomUUID()
       }]
     );

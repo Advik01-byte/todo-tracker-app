@@ -1,6 +1,6 @@
 import { Todo } from './Todo';
 
-export function TodoContainer({ todos, deleteTodo }) {
+export function TodoContainer({ todos, deleteTodo, setTodos }) {
   return (
     <div className="todo-container">
       {todos.map((todoItem, index) => {
@@ -11,6 +11,9 @@ export function TodoContainer({ todos, deleteTodo }) {
             index={index}
             key={todoItem.id}
             deleteTodo={deleteTodo}
+            isCompleted={todoItem.isCompleted}
+            todos={todos}
+            setTodos={setTodos}
           />
         );
       })}
