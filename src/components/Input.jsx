@@ -13,6 +13,9 @@ export function Input({ todos, setTodos }) {
     if (inputRef.current.value.trim() === '') {
       alert('Please enter a todo.');
       return;
+    } else if (todos.some(todo => todo.todo === inputRef.current.value.trim())) {
+      alert('This todo already exists.');
+      return;
     }
 
     setTodos(
