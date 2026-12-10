@@ -8,6 +8,7 @@ export function Input({ todos, setTodos }) {
 
   const inputRef = useRef(null);
   const [date, setDate] = useState(() => dayjs().format('dddd, Do MMMM YYYY'));
+  const [dueDate, setDueDate] = useState(() => dayjs().format('YYYY-MM-DD'));
 
   const handleAddTodo = () => {
     if (inputRef.current.value.trim() === '') {
@@ -23,6 +24,7 @@ export function Input({ todos, setTodos }) {
       [...todos, {
         todo: inputRef.current.value,
         date,
+        dueDate,
         isCompleted: false,
         id: crypto.randomUUID()
       }]
@@ -45,10 +47,12 @@ export function Input({ todos, setTodos }) {
       />
       <input
         type="date"
+        value={dueDate}
         min={dayjs().format('YYYY-MM-DD')}
         max={dayjs().add(1, 'year').format('YYYY-MM-DD')}
         onChange={e => {
-          setDate(dayjs(e.target.value, 'YYYY-MM-DD').format('dddd, Do MMMM YYYY'));
+          setDueDate(e.target.value);
+          setDate(dayjs(e.target.value).format('dddd, Do MMMM YYYY'));
         }}
         className="date-input"
       />

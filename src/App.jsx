@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Input } from './components/Input';
 import { TodoContainer } from './components/TodoContainer';
+import './App.css';
 
 function App() {
   // Use a lazy initializer function so localStorage is only parsed once on mount
@@ -19,10 +20,14 @@ function App() {
   };
 
   return (
-    <>
+    <main className="app-container">
+      <header className="app-heading">
+        <h1>My Todos</h1>
+        <p>Keep track of what needs to get done.</p>
+      </header>
       <Input todos={todos} setTodos={setTodos} />
       <TodoContainer todos={todos} setTodos={setTodos} deleteTodo={deleteTodo} />
-    </>
+    </main>
   );
 }
 

@@ -2,26 +2,30 @@ import './Todo.css';
 
 export function Todo({ todo, date, index, deleteTodo, isCompleted, todos, setTodos }) {
   const handleToggle = () => {
-    const updatedTodos = todos.map((item, i) =>
+    setTodos(todos.map((item, i) =>
       i === index ? { ...item, isCompleted: !item.isCompleted } : item
-    );
-
-    // Move completed items (true = 1) after incomplete items (false = 0)
-    const sortedTodos = updatedTodos.sort((a, b) => Number(a.isCompleted) - Number(b.isCompleted));
-
-    setTodos(sortedTodos);
+    ));
   };
 
 
-  const handleDelete = (e) => {
-    e.stopPropagation(); // Prevents triggering handleToggle on the parent div
+  const handleDelete = () => {
     deleteTodo(index);
   };
 
   return (
-    <div className="todo" onClick={handleToggle}>
-      <p className={`todo-text ${isCompleted ? 'completed' : ''}`}>{todo}</p>
-      <p className="todo-date">{date}</p>
+    <div className={`todo ${isCompleted ? 'todo-completed' : ''}`}>
+      <button
+        className="todo-toggle"
+        onClick={handleToggle}
+        aria-label={isCompleted ? `Mark ${todo} as incomplete` : `Mark ${todo} as complete`}
+        aria-pressed={isCompleted}
+      >
+        <span className="todo-check" aria-hidden="true">{isCompleted ? '✓' : ''}</span>
+        <span className="todo-details">
+          <span className={`todo-text ${isCompleted ? 'completed' : ''}`}>{todo}</span>
+          <span className="todo-date">{date}</span>
+        </span>
+      </button>
       <button onClick={handleDelete} className="delete-todo-button">
         Delete
       </button>

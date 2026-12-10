@@ -1,48 +1,173 @@
 .todo {
   display: flex;
-  flex-direction: column; /* Stacks text on top of the date */
-  gap: 0.25rem;
-  padding: 0.75rem 1rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
   border-bottom: 1px solid #e5e7eb;
+  background-color: #fff;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.todo:last-child {
+  border-bottom: none;
+}
+
+.todo:hover {
+  background-color: #f8fafc;
+}
+
+.todo-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  text-align: left;
   cursor: pointer;
+}
+
+.todo-check {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 22px;
+  width: 22px;
+  height: 22px;
+  border: 2px solid #cbd5e1;
+  border-radius: 50%;
+  color: #fff;
+  font-size: 0.8rem;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.todo-toggle:hover .todo-check {
+  border-color: #4caf50;
+}
+
+.todo-completed .todo-check {
+  border-color: #4caf50;
+  background-color: #4caf50;
+}
+
+.todo-details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-width: 0;
 }
 
 .delete-todo-button {
-  background-color: #f44336;
-  color: white;
-  padding: 10px 15px;
+  padding: 0.5rem 0.8rem;
   border: none;
+  border-radius: 6px;
+  background-color: #fff1f0;
+  color: #d93025;
+  font-size: 0.85rem;
   cursor: pointer;
+  transition: background-color 0.2s ease;
 }
 
 .todo-text {
-  font-size: 1rem;        /* 16px for comfortable reading */
-  font-weight: 500;       /* Medium weight so it stands out */
-  color: #1f2937;         /* Soft dark gray (easier on the eyes than pure black) */
+  font-size: 1rem;
+  font-weight: 600;
+  color: #1f2937;
   line-height: 1.4;
-  word-break: break-word; /* Prevents long text from breaking your layout */
+  word-break: break-word;
   transition: color 0.2s ease, text-decoration 0.2s ease;
 }
 
 .todo-date {
-  font-size: 0.75rem;     /* 12px to keep it subordinate to the task */
+  font-size: 0.8rem;
   font-weight: 400;
-  color: #6b7280;         /* Muted slate gray */
+  color: #6b7280;
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;           /* Space if you add a calendar icon */
-}
-
-
-.todo:hover {
-  background-color: #f9f9f9;
+  gap: 0.35rem;
 }
 
 .delete-todo-button:hover {
-  background-color: #da190b;
+  background-color: #ffe0dd;
 }
 
 .todo .completed {
   text-decoration: line-through;
-  opacity: 0.6;
+  color: #94a3b8;
+}
+
+.todo-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  align-items: start;
+  gap: 1.25rem;
+  max-width: 1100px;
+  margin: 2rem auto;
+}
+
+.todo-section {
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background-color: #fff;
+  box-shadow: 0 4px 14px rgb(15 23 42 / 5%);
+}
+
+.todo-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid #e2e8f0;
+  background-color: #f8fafc;
+}
+
+.todo-section-heading h2 {
+  margin: 0;
+  color: #1f2937;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.todo-count {
+  min-width: 1.75rem;
+  padding: 0.2rem 0.45rem;
+  border-radius: 999px;
+  background-color: #e2e8f0;
+  color: #475569;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.upcoming .todo-section-heading {
+  border-top: 3px solid #3b82f6;
+}
+
+.due .todo-section-heading {
+  border-top: 3px solid #f59e0b;
+}
+
+.completed-section .todo-section-heading {
+  border-top: 3px solid #22c55e;
+}
+
+.empty-state {
+  margin: 0;
+  padding: 1.5rem 1.25rem;
+  color: #94a3b8;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .todo-container {
+    grid-template-columns: 1fr;
+  }
+
+  .todo {
+    padding: 0.9rem;
+  }
 }

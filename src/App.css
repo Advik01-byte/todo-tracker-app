@@ -1,0 +1,26 @@
+.app-container {
+  min-height: 100vh;
+  padding: 2rem;
+}
+
+.app-heading {
+  max-width: 1100px;
+  margin: 0 auto 1.5rem;
+}
+
+.app-heading h1 {
+  margin: 0;
+  color: #0f172a;
+  font-size: 2rem;
+}
+
+.app-heading p {
+  margin: 0.4rem 0 0;
+  color: #64748b;
+}
+
+@media (max-width: 600px) {
+  .app-container {
+    padding: 1rem;
+  }
+}

@@ -1,22 +1,58 @@
 .add-todo-button {
-  background-color: #4CAF50;
-  color: white;
-  padding: 13px 20px;
+  padding: 0.75rem 1.15rem;
   border: none;
+  border-radius: 7px;
+  background-color: #16a34a;
+  color: white;
+  font-weight: 600;
   cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
 .todo-input {
-  padding: 11px;
-  width: 300px;
-  margin-right: 10px;
+  flex: 1;
+  min-width: 180px;
+  padding: 0.75rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  font-size: 0.95rem;
 }
 
 .add-todo-button:hover {
-  background-color: #45a049;
+  background-color: #15803d;
+  transform: translateY(-1px);
 }
 
 .date-input {
-  padding: 10px;
-  margin-right: 10px;
+  padding: 0.7rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  color: #475569;
+  font: inherit;
+}
+
+.input-container {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background-color: #fff;
+  box-shadow: 0 4px 14px rgb(15 23 42 / 5%);
+}
+
+.todo-input:focus,
+.date-input:focus {
+  border-color: #3b82f6;
+  outline: 3px solid rgb(59 130 246 / 15%);
+}
+
+@media (max-width: 600px) {
+  .input-container {
+    align-items: stretch;
+    flex-direction: column;
+  }
 }
