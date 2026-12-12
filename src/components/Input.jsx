@@ -13,6 +13,7 @@ export function Input({ todos, setTodos }) {
   const handleAddTodo = () => {
     if (inputRef.current.value.trim() === '') {
       alert('Please enter a todo.');
+      inputRef.current.value = '';
       return;
     } else if (todos.some(todo => todo.todo === inputRef.current.value.trim() && todo.date === date)) {
       alert('This todo already exists.');
